@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dictation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dictation.css">
+</head>
+<body data-page="dictation">
+  <div class="app-shell">
+
+    <!-- =====================================
+         VIEW 1: MAIN DICTATION LESSON LIST
+         ===================================== -->
+    <div id="view-list" class="view-screen active">
+      <header class="main-header">
+        <div class="header-top-row">
+          <div class="header-title-block">
+            <h1>Dictation</h1>
+            <p class="header-subtitle">Listen, then type each sentence</p>
+          </div>
+          <button type="button" class="upgrade-btn" id="btn-upgrade">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+            </svg>
+            Upgrade
+          </button>
+        </div>
+      </header>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills-scroll" id="category-pills-scroll">
+        <button type="button" class="category-pill active" data-cat="All">All</button>
+        <button type="button" class="category-pill" data-cat="Greetings">Greetings &amp; Introductions</button>
+        <button type="button" class="category-pill" data-cat="Numbers">Numbers &amp; Time</button>
+        <button type="button" class="category-pill" data-cat="Weather">Weather &amp; Seasons</button>
+        <button type="button" class="category-pill" data-cat="Shopping">Shopping</button>
+      <button type="button" class="category-pill" data-cat="Body">The Body</button>
+      <button type="button" class="category-pill" data-cat="Food">Food &amp; Drink</button>
+      </div>
+
+      <div class="lessons-count-label" id="lessons-count-label">1517 LESSONS</div>
+
+      <div class="lessons-list" id="lessons-list-container"></div>
+    </div>
+
+    <!-- =====================================
+         VIEW 2: DICTATION PRACTICE ("The weather")
+         ===================================== -->
+    <div id="view-practice" class="view-screen">
+      <header class="practice-header">
+        <button type="button" class="back-circle-btn" id="btn-back-list" aria-label="Back to lessons">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="practice-title" id="practice-lesson-title">The weather</div>
+        <div class="header-spacer"></div>
+      </header>
+
+      <!-- Sentence Progress -->
+      <div class="progress-section">
+        <div class="sentence-counter" id="sentence-counter-label">Sentence <strong>1</strong>/5</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill-bar" style="width: 20%;"></div>
+        </div>
+      </div>
+
+      <main class="practice-content">
+        <!-- 1. Play the sentence Card -->
+        <div class="play-card" id="play-sentence-card">
+          <div class="play-circle-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="7 4 20 12 7 20 7 4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="play-card-title">Play the sentence</div>
+            <div class="play-card-sub">Listen, then type exactly what you hear.</div>
+          </div>
+        </div>
+
+        <!-- 2. Controls Toolbar: [1x / 0.75x] [Loop x1..x5] [Hint -10%..] [IPA] [Save / Saved] -->
+        <div class="controls-row">
+          <!-- Slow Speed Button -->
+          <button type="button" class="ctrl-pill" id="btn-slow">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 14l4-4"/>
+              <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+            </svg>
+            <span id="slow-label">1x</span>
+          </button>
+
+          <!-- Loop Count Button (x1 -> x2 -> x3 -> x4 -> x5 -> x1) -->
+          <button type="button" class="ctrl-pill" id="btn-loop">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+            <span id="loop-label">×1</span>
+          </button>
+
+          <!-- Hint Button (hidden when Skip is active, per Dictation_Skip.jpg) -->
+          <button type="button" class="ctrl-pill" id="btn-hint">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="hint-label">Hint</span>
+          </button>
+
+          <!-- IPA Button -->
+          <button type="button" class="ctrl-pill" id="btn-ipa">
+            <span>IPA</span>
+          </button>
+
+          <!-- Bookmark / Saved Button -->
+          <button type="button" class="ctrl-pill" id="btn-save" aria-label="Save sentence">
+            <svg id="save-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span id="save-label" style="display: none;">Saved</span>
+          </button>
+        </div>
+
+        <!-- 3. Skip Row (Right-aligned) -->
+        <div class="skip-row" id="skip-row">
+          <button type="button" class="skip-pill-btn" id="btn-skip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+            <span>Skip</span>
+          </button>
+        </div>
+
+        <!-- 4. Progressive Hint Text ("It...", "It is...", "It is sunny...") -->
+        <div class="hint-text-display" id="hint-text-display"></div>
+
+        <!-- 5. IPA Phonetic Transcription (when IPA button is toggled on) -->
+        <div class="ipa-text-display" id="ipa-text-display"></div>
+
+        <!-- 6. Textarea Input Card -->
+        <div class="input-card" id="input-card">
+          <textarea
+            id="dictation-input"
+            class="dictation-textarea"
+            placeholder="Type what you just heard..."
+          ></textarea>
+        </div>
+
+        <!-- 7. Revealed Answer Card (Shown when Skip is clicked: Dictation_Skip.jpg) -->
+        <div class="skip-answer-card" id="skip-answer-card">
+          <div class="skip-answer-kicker">The answer</div>
+          <div class="skip-answer-main" id="skip-answer-main">It is sunny today.</div>
+          <div class="skip-answer-trans" id="skip-answer-trans">Il fait soleil aujourd'hui.</div>
+        </div>
+
+        <!-- 8. Check Feedback Card -->
+        <div class="check-feedback-card" id="check-feedback-card">
+          <div class="check-feedback-title" id="check-feedback-title">Not quite right</div>
+          <div class="check-feedback-detail" id="check-feedback-detail"></div>
+        </div>
+
+        <!-- 9. Bottom Primary CTA -->
+        <div class="cta-wrapper">
+          <button type="button" class="primary-check-btn" id="btn-check">Check</button>
+
+          <div class="dual-cta-row" id="dual-cta-row">
+            <button type="button" class="retry-btn" id="btn-retry">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+              </svg>
+              Retry
+            </button>
+            <button type="button" class="next-sentence-btn" id="btn-next-sentence">
+              Next sentence →
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- =====================================
+         BOTTOM NAVIGATION BAR
+         ===================================== -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item" data-nav="Shadowing">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Shadowing</span>
+      </button>
+      <button type="button" class="nav-item active" data-nav="Dictation">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 14v-2a8 8 0 0 1 16 0v2"/>
+          <rect x="3" y="13" width="4" height="6" rx="2"/>
+          <rect x="17" y="13" width="4" height="6" rx="2"/>
+        </svg>
+        <span>Dictation</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Say It">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M5 11a7 7 0 0 0 14 0"/>
+          <line x1="12" y1="18" x2="12" y2="21"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+        </svg>
+        <span>Say It</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Grammar">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 18L11.5 5L17 18"/>
+          <line x1="8" y1="14" x2="15" y2="14"/>
+          <polyline points="15 17 17.5 19.5 22 14.5" stroke-width="2.1"/>
+        </svg>
+        <span>Grammar</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="Vocabulary">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="3" width="14" height="18" rx="2"/>
+          <path d="M9 3v6l3-2 3 2V3"/>
+          <line x1="8" y1="15" x2="16" y2="15"/>
+        </svg>
+        <span>Vocabulary</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/data/dictation-lessons.js"></script>
+  <script src="../js/pages/dictation.js"></script>
+</body>
+</html>

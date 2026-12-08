@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TryShadowing</title>
+  <script>
+    // First visit -> onboarding; afterwards -> Shadowing home.
+    var done = false;
+    try { done = JSON.parse(localStorage.getItem("tryshadowing:v1") || "{}").onboarded === true; } catch (e) {}
+    location.replace(done ? "pages/shadowing.html" : "pages/onboarding.html");
+  </script>
+</head>
+<body></body>
+</html>

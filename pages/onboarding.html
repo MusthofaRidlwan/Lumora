@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning Onboarding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/onboarding.css">
+</head>
+<body data-page="onboarding" class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="w-full max-w-md bg-[#F8F4EA] min-h-screen flex flex-col">
+        
+        <!-- Header / Progress Bar -->
+        <div id="header-progress" class="px-6 pt-6 pb-4 flex items-center gap-4 hidden">
+            <button id="back-btn" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+                <i class="fas fa-chevron-left text-gray-400"></i>
+            </button>
+            <div class="flex-1 flex gap-1.5 h-[6px]">
+                <div class="progress-bar-dot"></div>
+                <div class="progress-bar-dot"></div>
+                <div class="progress-bar-dot"></div>
+                <div class="progress-bar-dot"></div>
+                <div class="progress-bar-dot"></div>
+                <div class="progress-bar-dot"></div>
+            </div>
+            <div class="w-10"></div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-6 pb-32">
+            
+            <!-- Step 0: Login / Welcome Screen -->
+            <div id="step-1" class="step active flex-col items-center text-center">
+                <div class="mt-12 mb-8">
+                    <div class="w-32 h-32 bg-[#4A908E] rounded-[32px] flex items-center justify-center mx-auto shadow-sm">
+                         <img src="https://image.pollinations.ai/prompt/white%20cartoon%20bird%20with%20a%20yellow%20beak%20and%20pink%20cheek%20app%20icon%20style?width=128&height=128&nologo=true" alt="Logo" class="w-20 h-20 object-contain rounded-2xl">
+                    </div>
+                </div>
+                <h1 class="text-[36px] font-bold text-[#333333] mb-2">TryShadowing</h1>
+                <p class="text-[#888888] text-lg mb-12">Practise daily, speak boldly</p>
+
+                <div class="w-full space-y-6 mb-20 px-4">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 bg-[#E0F2F1] rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-headphones text-[#4A908E]"></i>
+                        </div>
+                        <p class="text-[#333333] font-medium leading-tight">Shadowing real-life conversations, scored word by word</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 bg-[#E0F2F1] rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-fire text-[#FF9800]"></i>
+                        </div>
+                        <p class="text-[#333333] font-medium leading-tight">Keep your streak and progress</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-10 h-10 bg-[#E0F2F1] rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-microphone text-[#4A908E]"></i>
+                        </div>
+                        <p class="text-[#333333] font-medium leading-tight">Same account as tryshadowing.com</p>
+                    </div>
+                </div>
+                
+                <div class="w-full space-y-4">
+                    <button id="google-login" class="w-full h-14 bg-white border border-gray-200 rounded-2xl flex items-center justify-center gap-3 shadow-sm hover:bg-gray-50 transition-colors">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-6 h-6">
+                        <span class="font-bold text-gray-700">Continue with Google</span>
+                    </button>
+                    <button id="look-around-btn" class="w-full py-4 text-[#4A908E] font-bold text-lg">
+                        Later — let me look around first
+                    </button>
+                    <p class="text-xs text-[#888888] px-8 leading-relaxed">
+                        By signing in you agree to the TryShadowing <a href="#" class="underline">Terms of Use</a> and <a href="#" class="underline">Privacy Policy</a>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 1 (Now Step 2): Welcome Info -->
+            <div id="step-2" class="step flex-col items-center text-center">
+                <div class="mt-8 mb-10">
+                    <div class="w-32 h-32 bg-[#4A908E] rounded-[32px] flex items-center justify-center mx-auto shadow-sm">
+                         <img src="https://image.pollinations.ai/prompt/white%20cartoon%20bird%20with%20a%20yellow%20beak%20and%20pink%20cheek%20app%20icon%20style?width=128&height=128&nologo=true" alt="Logo" class="w-20 h-20 object-contain rounded-2xl">
+                    </div>
+                </div>
+                <h1 class="text-[32px] leading-tight font-bold text-[#333333] mb-4 px-2">
+                    Speak English with confidence, starting today
+                </h1>
+                <p class="text-[#888888] text-lg leading-relaxed mb-10 px-4">
+                    Hear a line, say it back, get a score for every word.
+                </p>
+
+                <div class="w-full space-y-4">
+                    <div class="bg-white p-5 rounded-2xl flex items-center gap-4 shadow-sm">
+                        <div class="w-14 h-14 bg-[#E0F2F1] rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-headphones text-[#4A908E] text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-bold text-[#333333]">Real-life conversations</h3>
+                            <p class="text-[#888888] text-sm">Hundreds of lessons from A1 to C2</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl flex items-center gap-4 shadow-sm">
+                        <div class="w-14 h-14 bg-[#E0F2F1] rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-microphone text-[#4A908E] text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-bold text-[#333333]">Say it, scored word by word</h3>
+                            <p class="text-[#888888] text-sm">See exactly which word to fix</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl flex items-center gap-4 shadow-sm">
+                        <div class="w-14 h-14 bg-[#E0F2F1] rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-fire text-[#FF9800] text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-bold text-[#333333]">Keep your streak</h3>
+                            <p class="text-[#888888] text-sm">15 minutes a day is enough</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 (Now Step 3): Native Language -->
+            <div id="step-3" class="step flex-col">
+                <h2 class="text-[32px] leading-tight font-bold text-[#333333] mt-6 mb-4">
+                    Which language do you want meanings in?
+                </h2>
+                <p class="text-[#888888] text-lg leading-relaxed mb-8">
+                    Used for subtitles, Say It and word lookup. You can change it later in Profile.
+                </p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Tiếng Việt</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#4A908E] text-left border-2 border-[#4A908E] shadow-sm flex items-center justify-between">
+                        English <i class="fas fa-check"></i>
+                    </button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">日本語</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">한국어</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">中文</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Français</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Português</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">ไทย</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Italiano</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Deutsch</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Español</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">العربية</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Русский</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">فارسی</button>
+                    <button class="bg-white p-4 rounded-xl font-semibold text-[#333333] text-left border-2 border-transparent shadow-sm">Nederlands</button>
+                </div>
+                <p id="lang-note" class="text-[#888888] mt-6 text-sm">No translation — English only.</p>
+            </div>
+
+            <!-- Step 3 (Now Step 4): Goal -->
+            <div id="step-4" class="step flex-col">
+                <h2 class="text-[32px] leading-tight font-bold text-[#333333] mt-6 mb-4">
+                    What do you want English for?
+                </h2>
+                <p class="text-[#888888] text-lg leading-relaxed mb-8">
+                    Pick your main goal.
+                </p>
+                <div class="space-y-4">
+                    <div class="bg-white p-5 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer goal-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center">
+                                <i class="far fa-comment-dots text-[#333333] text-xl"></i>
+                            </div>
+                            <span class="font-bold text-[#333333]">Everyday conversation</span>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer goal-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center">
+                                <i class="fas fa-briefcase text-[#333333] text-xl"></i>
+                            </div>
+                            <span class="font-bold text-[#333333]">Work & job interviews</span>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl flex items-center justify-between card-selected shadow-sm cursor-pointer goal-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#E0F2F1] rounded-xl flex items-center justify-center">
+                                <i class="fas fa-plane text-[#4A908E] text-xl transform -rotate-45"></i>
+                            </div>
+                            <span id="sum-goal" class="font-bold text-[#333333]">Travel</span>
+                        </div>
+                        <div class="radio-custom checked"></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer goal-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-[#333333] text-xl"></i>
+                            </div>
+                            <span class="font-bold text-[#333333]">IELTS / TOEIC exams</span>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer goal-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center">
+                                <i class="far fa-heart text-[#333333] text-xl"></i>
+                            </div>
+                            <span class="font-bold text-[#333333]">Speak with more confidence</span>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 (Now Step 5): Level -->
+            <div id="step-5" class="step flex-col">
+                <h2 class="text-[32px] leading-tight font-bold text-[#333333] mt-6 mb-4">
+                    What is your level right now?
+                </h2>
+                <p class="text-[#888888] text-lg leading-relaxed mb-8">
+                    It doesn't need to be exact — you can change it any time.
+                </p>
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer level-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center font-bold text-[#888888]">A1</div>
+                            <div>
+                                <h4 class="font-bold text-[#333333]">Just starting</h4>
+                                <p class="text-[#888888] text-sm">I know very little English</p>
+                            </div>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer level-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center font-bold text-[#888888]">A2</div>
+                            <div>
+                                <h4 class="font-bold text-[#333333]">Elementary</h4>
+                                <p class="text-[#888888] text-sm">I can say a few simple sentences</p>
+                            </div>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl flex items-center justify-between card-selected shadow-sm cursor-pointer level-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#4A908E] rounded-xl flex items-center justify-center font-bold text-white">B1</div>
+                            <div>
+                                <h4 class="font-bold text-[#333333]">Intermediate</h4>
+                                <p class="text-[#888888] text-sm">I can talk, but I often hesitate</p>
+                            </div>
+                        </div>
+                        <div class="radio-custom checked"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer level-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center font-bold text-[#888888]">B2</div>
+                            <div>
+                                <h4 class="font-bold text-[#333333]">Upper-intermediate</h4>
+                                <p class="text-[#888888] text-sm">Fairly fluent, I want to sound natural</p>
+                            </div>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl flex items-center justify-between border-2 border-transparent shadow-sm cursor-pointer level-option">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-[#F3EFE0] rounded-xl flex items-center justify-center font-bold text-[#888888]">C1</div>
+                            <div>
+                                <h4 class="font-bold text-[#333333]">Advanced</h4>
+                                <p class="text-[#888888] text-sm">I want to sound like a native speaker</p>
+                            </div>
+                        </div>
+                        <div class="radio-custom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 (Now Step 6): Time Commitment -->
+            <div id="step-6" class="step flex-col">
+                <h2 class="text-[32px] leading-tight font-bold text-[#333333] mt-6 mb-4">
+                    How many minutes a day?
+                </h2>
+                <p class="text-[#888888] text-lg leading-relaxed mb-8">
+                    Little and often beats a long session once in a while.
+                </p>
+                <div class="grid grid-cols-4 gap-3 mb-8">
+                    <button class="bg-white rounded-2xl p-4 text-center border-2 border-transparent shadow-sm">
+                        <div class="text-[28px] font-bold text-[#333333]">5</div>
+                        <div class="text-[#888888] text-sm">min</div>
+                    </button>
+                    <button class="bg-white rounded-2xl p-4 text-center border-2 border-[#4A908E] shadow-sm">
+                        <div class="text-[28px] font-bold text-[#4A908E]">10</div>
+                        <div class="text-[#4A908E] text-sm">min</div>
+                    </button>
+                    <button class="bg-white rounded-2xl p-4 text-center border-2 border-transparent shadow-sm">
+                        <div class="text-[28px] font-bold text-[#333333]">15</div>
+                        <div class="text-[#888888] text-sm">min</div>
+                    </button>
+                    <button class="bg-white rounded-2xl p-4 text-center border-2 border-transparent shadow-sm">
+                        <div class="text-[28px] font-bold text-[#333333]">20</div>
+                        <div class="text-[#888888] text-sm">min</div>
+                    </button>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl flex items-center justify-between shadow-sm">
+                    <div>
+                        <h4 class="font-bold text-[#333333]">Remind me every day</h4>
+                        <p class="text-[#888888] text-sm">A notification at 8:00 PM — change the time in Profile.</p>
+                    </div>
+                    <div id="reminder-toggle" class="w-10 h-10 bg-[#C4C4C4] rounded-full cursor-pointer" role="switch" aria-label="Daily reminder"></div>
+                </div>
+            </div>
+
+            <!-- Step 7: Final Plan -->
+            <div id="step-7" class="step flex-col">
+                <h2 class="text-[32px] leading-tight font-bold text-[#333333] mt-6 mb-4">
+                    Your plan is ready
+                </h2>
+                <p class="text-[#888888] text-lg leading-relaxed mb-8">
+                    Sign in to keep your progress on every device, then start practising.
+                </p>
+                
+                <div class="bg-white rounded-3xl p-6 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-[#E0F2F1] rounded-xl flex items-center justify-center">
+                                <i class="fas fa-globe text-[#4A908E]"></i>
+                            </div>
+                            <span class="text-[#888888]">Meanings in</span>
+                        </div>
+                        <span id="sum-lang" class="font-bold text-[#333333]">English</span>
+                    </div>
+                    <div class="border-t border-gray-100"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-[#E0F2F1] rounded-xl flex items-center justify-center text-[#4A908E]">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-[#888888]">Goal</span>
+                        </div>
+                        <span id="sum-goal" class="font-bold text-[#333333]">Travel</span>
+                    </div>
+                    <div class="border-t border-gray-100"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-[#E0F2F1] rounded-xl flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-[#4A908E]"></i>
+                            </div>
+                            <span class="text-[#888888]">Level</span>
+                        </div>
+                        <span id="sum-level" class="font-bold text-[#333333]">B1 • Intermediate</span>
+                    </div>
+                    <div class="border-t border-gray-100"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-[#FFF3E0] rounded-xl flex items-center justify-center">
+                                <i class="fas fa-fire text-[#FF9800]"></i>
+                            </div>
+                            <span class="text-[#888888]">Per day</span>
+                        </div>
+                        <span id="sum-minutes" class="font-bold text-[#333333]">10 min</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Button -->
+        <div id="footer-container" class="fixed bottom-0 left-0 right-0 p-6 bg-[#F8F4EA] flex justify-center hidden">
+            <button id="next-btn" class="w-full max-w-md h-16 bg-[#4A908E] text-white text-xl font-bold rounded-2xl shadow-btn hover:bg-[#3d7a78] transition-colors">
+                Get started
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/common.js"></script>
+  <script src="../js/pages/onboarding.js"></script>
+
+</body>
+</html>

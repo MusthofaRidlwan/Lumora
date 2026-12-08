@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shadowing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shadowing.css">
+</head>
+<body data-page="shadowing">
+  <div class="app-shell">
+
+    <!-- ==========================================================
+         VIEW 1: MAIN SHADOWING PAGE (HANDLES "All" AND "A1–C2")
+         ========================================================== -->
+    <section id="view-shadowing-main" class="view active">
+      <!-- User Profile Top Header -->
+      <header class="profile-header">
+        <div class="profile-left">
+          <div class="avatar-wrap">
+            <!-- Stylized portrait avatar matching Mstf R -->
+            <svg class="avatar-svg" viewBox="0 0 80 80">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D4D2CE"/>
+                  <stop offset="100%" stop-color="#8A8884"/>
+                </linearGradient>
+              </defs>
+              <rect width="80" height="80" fill="url(#bgGrad)"/>
+              <!-- Jacket / collar -->
+              <path d="M12 80 C14 60, 26 54, 40 54 C54 54, 66 60, 68 80 Z" fill="#1C1D21"/>
+              <path d="M32 54 L40 67 L48 54 Z" fill="#EAE6DF"/>
+              <!-- Neck & Face -->
+              <rect x="34" y="44" width="12" height="13" rx="5" fill="#E3B99C"/>
+              <ellipse cx="40" cy="35" rx="13.5" ry="16" fill="#ECC5A8"/>
+              <!-- Eyes & Brows -->
+              <path d="M31 32 Q34.5 30.5 37.5 32" stroke="#24201E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M42.5 32 Q45.5 30.5 49 32" stroke="#24201E" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <circle cx="34.5" cy="34.5" r="1.5" fill="#1E1B18"/>
+              <circle cx="45.5" cy="34.5" r="1.5" fill="#1E1B18"/>
+              <!-- Nose & Lips -->
+              <path d="M40 35 L39 40 L41 40.5" stroke="#C8987A" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+              <path d="M36.5 44.5 Q40 46.5 43.5 44.5" stroke="#B97B68" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Dark Hair -->
+              <path d="M25 34 C24 18, 33 13, 42 14 C52 15, 56 23, 55 34 C53 27, 48 24, 43 25 C38 26, 33 23, 28 29 Z" fill="#1B1918"/>
+            </svg>
+          </div>
+          <div class="profile-text">
+            <h1>Mstf R</h1>
+            <p>Keep going — a little<br>every day.</p>
+          </div>
+        </div>
+
+        <div class="profile-right">
+          <button class="upgrade-btn" onclick="showToast('Pro plans are coming soon')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>
+            </svg>
+            Upgrade
+          </button>
+          <button class="profile-chevron" onclick="showToast('Profile & settings')" aria-label="Profile">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Search Bar -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="lesson-search-input" placeholder="Search lessons" oninput="renderLessons()" />
+        </div>
+      </div>
+
+      <!-- CEFR Level Filter Pills (All, A1, A2, B1, B2, C1, C2) -->
+      <div class="level-pills-scroll" id="level-pills-bar">
+        <button class="level-pill active" data-level="All" onclick="selectLevel('All')">All</button>
+        <button class="level-pill" data-level="A1" onclick="selectLevel('A1')">A1</button>
+        <button class="level-pill" data-level="A2" onclick="selectLevel('A2')">A2</button>
+        <button class="level-pill" data-level="B1" onclick="selectLevel('B1')">B1</button>
+        <button class="level-pill" data-level="B2" onclick="selectLevel('B2')">B2</button>
+        <button class="level-pill" data-level="C1" onclick="selectLevel('C1')">C1</button>
+        <button class="level-pill" data-level="C2" onclick="selectLevel('C2')">C2</button>
+      </div>
+
+      <!-- Browse by Topic Card (SHOWN ONLY WHEN "All" IS SELECTED) -->
+      <div class="browse-topic-wrap" id="browse-topic-banner">
+        <div class="browse-topic-card" onclick="openBrowseTopics()">
+          <div class="browse-topic-left">
+            <div class="browse-icon-box">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="browse-topic-title">Browse by topic</div>
+              <div class="browse-topic-sub">Coffee shop, airport, interviews...</div>
+            </div>
+          </div>
+          <svg class="card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Lessons Counter & Cards -->
+      <div class="lessons-section">
+        <div class="lessons-count-header" id="lessons-count-label">579 LESSONS</div>
+        <div class="lessons-list" id="lessons-list-container"></div>
+        <div class="empty-state" id="empty-lessons-msg">No shadowing lessons match your search.</div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         VIEW 2: BROWSE BY TOPIC ("Topics" 78)
+         ========================================================== -->
+    <section id="view-browse-topics" class="view">
+      <header class="topics-header">
+        <button class="back-btn" onclick="closeBrowseTopics()" aria-label="Back to Shadowing">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <h2 class="topics-header-title">Topics</h2>
+        <span class="topics-header-count">78</span>
+      </header>
+
+      <div class="topics-body">
+        <!-- Topic Card 1: Greetings & Introductions -->
+        <div class="topic-feature-card" onclick="selectTopicFromBrowse('Greetings & Introductions', 'A1')">
+          <div class="topic-banner-art">
+            <!-- 3-panel illustrated banner matching Greetings & Introductions -->
+            <svg viewBox="0 0 360 188" preserveAspectRatio="xMidYMid slice">
+              <!-- Panel 1: Park Greeting -->
+              <rect x="0" y="0" width="119" height="188" fill="#89B96E"/>
+              <circle cx="28" cy="24" r="34" fill="#639A4A"/>
+              <circle cx="88" cy="18" r="30" fill="#74AB58"/>
+              <rect x="0" y="118" width="119" height="70" fill="#C6BE9F"/>
+              <!-- Left Guy Blue Shirt -->
+              <rect x="20" y="88" width="26" height="58" rx="8" fill="#5D96C8"/>
+              <circle cx="33" cy="68" r="13" fill="#F2C8A8"/>
+              <path d="M20 66 C20 53, 46 53, 46 66 C42 60, 26 60, 20 66 Z" fill="#4B3425"/>
+              <!-- Middle Guy Red Hoodie -->
+              <rect x="54" y="85" width="20" height="44" rx="6" fill="#C94C42"/>
+              <circle cx="64" cy="69" r="10" fill="#EBC0A0"/>
+              <path d="M54 67 C54 57, 74 57, 74 67 Z" fill="#2A2421"/>
+              <!-- Right Girl Yellow Top -->
+              <rect x="82" y="92" width="24" height="54" rx="7" fill="#E3C754"/>
+              <circle cx="94" cy="72" r="12" fill="#F4CEB0"/>
+              <path d="M81 72 C81 56, 107 56, 107 78 L103 95 L83 92 Z" fill="#8D5836"/>
+
+              <!-- White Divider 1 -->
+              <rect x="119" y="0" width="2" height="188" fill="#FFFFFF"/>
+
+              <!-- Panel 2: Airport Arrival -->
+              <rect x="121" y="0" width="118" height="188" fill="#DCE9F2"/>
+              <rect x="128" y="10" width="104" height="92" fill="#EEF6FB" stroke="#B7CAD8" stroke-width="2"/>
+              <line x1="162" y1="10" x2="162" y2="102" stroke="#B7CAD8" stroke-width="2"/>
+              <line x1="196" y1="10" x2="196" y2="102" stroke="#B7CAD8" stroke-width="2"/>
+              <rect x="121" y="122" width="118" height="66" fill="#B5B8BE"/>
+              <!-- Suitcase -->
+              <rect x="166" y="126" width="28" height="44" rx="5" fill="#6E473B"/>
+              <line x1="180" y1="108" x2="180" y2="126" stroke="#3B3D42" stroke-width="3"/>
+              <!-- Man Dark Jacket -->
+              <rect x="130" y="86" width="26" height="62" rx="8" fill="#2F3846"/>
+              <circle cx="143" cy="66" r="12.5" fill="#EEC4A4"/>
+              <path d="M130 64 C130 51, 156 51, 156 64 Z" fill="#242220"/>
+              <!-- Woman Brown Hair -->
+              <rect x="168" y="90" width="24" height="52" rx="7" fill="#D59A7C"/>
+              <circle cx="180" cy="71" r="11.5" fill="#F5CFB2"/>
+              <path d="M167 72 C167 56, 193 56, 193 80 L191 98 L169 96 Z" fill="#8A5434"/>
+              <!-- Older Man -->
+              <rect x="204" y="88" width="24" height="56" rx="7" fill="#9DA3AA"/>
+              <circle cx="216" cy="70" r="11" fill="#EBC2A4"/>
+              <path d="M205 68 C205 57, 227 57, 227 68 Z" fill="#C7C9CC"/>
+
+              <!-- White Divider 2 -->
+              <rect x="239" y="0" width="2" height="188" fill="#FFFFFF"/>
+
+              <!-- Panel 3: Evening Rooftop Party -->
+              <rect x="241" y="0" width="119" height="188" fill="#2F4C7A"/>
+              <rect x="241" y="75" width="119" height="55" fill="#466899"/>
+              <circle cx="268" cy="95" r="2" fill="#FFE38E"/>
+              <circle cx="315" cy="88" r="2.5" fill="#FFE38E"/>
+              <circle cx="342" cy="102" r="2" fill="#FFE38E"/>
+              <!-- Blonde Guy -->
+              <rect x="248" y="88" width="24" height="56" rx="7" fill="#7796B8"/>
+              <circle cx="260" cy="68" r="12" fill="#F4CCB0"/>
+              <path d="M248 66 C248 53, 272 53, 272 66 Z" fill="#D9B166"/>
+              <!-- Woman Yellow Dress -->
+              <rect x="278" y="93" width="21" height="50" rx="6" fill="#D6BA59"/>
+              <circle cx="289" cy="74" r="10.5" fill="#F2C8A8"/>
+              <path d="M277 74 C277 60, 300 60, 300 82 L297 96 L279 95 Z" fill="#8C5332"/>
+              <!-- Woman White Off-Shoulder -->
+              <rect x="306" y="92" width="24" height="54" rx="7" fill="#E6E4DF"/>
+              <circle cx="318" cy="72" r="11.5" fill="#F6D2B8"/>
+              <path d="M305 72 C305 56, 331 56, 331 84 L328 102 L307 100 Z" fill="#432C20"/>
+              <!-- Guy Right -->
+              <rect x="336" y="84" width="22" height="58" rx="7" fill="#28354A"/>
+              <circle cx="347" cy="65" r="11" fill="#E8BE9E"/>
+              <path d="M336 63 C336 52, 358 52, 358 63 Z" fill="#1E1C1A"/>
+            </svg>
+            <div class="topic-banner-overlay">
+              <div class="topic-banner-bottom">
+                <div>
+                  <div class="topic-banner-title">Greetings &amp; Introductions</div>
+                  <div class="topic-banner-sub">12 lessons</div>
+                </div>
+                <span class="topic-banner-badge">A1</span>
+              </div>
+            </div>
+          </div>
+          <div class="topic-card-desc">Meeting people, small talk, and introducing yourself</div>
+        </div>
+
+        <!-- Topic Card 2: Coffee shop -->
+        <div class="topic-feature-card" onclick="selectTopicFromBrowse('Coffee shop', 'A2')">
+          <div class="topic-banner-art">
+            <!-- Warm Coffee Shop Counter Illustration -->
+            <svg viewBox="0 0 360 188" preserveAspectRatio="xMidYMid slice">
+              <!-- Warm Cafe Background -->
+              <rect width="360" height="188" fill="#6F4E37"/>
+              <rect x="0" y="0" width="360" height="125" fill="#876144"/>
+              <!-- Cafe Windows & Shelves -->
+              <rect x="12" y="14" width="76" height="86" rx="4" fill="#D9C39E" stroke="#4D3524" stroke-width="3"/>
+              <line x1="50" y1="14" x2="50" y2="100" stroke="#4D3524" stroke-width="3"/>
+              <line x1="12" y1="56" x2="88" y2="56" stroke="#4D3524" stroke-width="3"/>
+              <!-- Menu Boards -->
+              <rect x="172" y="14" width="66" height="44" rx="3" fill="#2C2A29" stroke="#C59B6D" stroke-width="2"/>
+              <rect x="248" y="14" width="66" height="44" rx="3" fill="#2C2A29" stroke="#C59B6D" stroke-width="2"/>
+              <!-- Hanging Pendant Lamps -->
+              <path d="M126 0 L126 24 M114 34 Q126 20 138 34 Z" stroke="#2B241E" stroke-width="2.5" fill="#3B3129"/>
+              <ellipse cx="126" cy="35" rx="10" ry="3" fill="#FFD98E"/>
+              <path d="M226 0 L226 22 M214 32 Q226 18 238 32 Z" stroke="#2B241E" stroke-width="2.5" fill="#3B3129"/>
+              <ellipse cx="226" cy="33" rx="10" ry="3" fill="#FFD98E"/>
+              <path d="M318 0 L318 24 M306 34 Q318 20 330 34 Z" stroke="#2B241E" stroke-width="2.5" fill="#3B3129"/>
+              <ellipse cx="318" cy="35" rx="10" ry="3" fill="#FFD98E"/>
+
+              <!-- Espresso Machine -->
+              <rect x="218" y="84" width="44" height="36" rx="4" fill="#B8BDC2"/>
+              <rect x="224" y="90" width="32" height="12" fill="#4A4E54"/>
+
+              <!-- Customer 1 (Left Woman) -->
+              <rect x="34" y="88" width="32" height="62" rx="9" fill="#D9C7AE"/>
+              <circle cx="50" cy="66" r="14" fill="#F3CCB0"/>
+              <path d="M35 66 C35 49, 65 49, 65 72 L62 84 L37 82 Z" fill="#5B3824"/>
+
+              <!-- Customer 2 (Blue Denim Jacket + Backpack) -->
+              <rect x="94" y="82" width="18" height="48" rx="7" fill="#272A30"/>
+              <rect x="108" y="82" width="38" height="68" rx="10" fill="#3A5B7C"/>
+              <circle cx="127" cy="60" r="15" fill="#F0C6A6"/>
+              <path d="M112 58 C112 42, 143 42, 142 60 C137 53, 120 53, 112 58 Z" fill="#231F1D"/>
+
+              <!-- Customer 3 (Blonde Ponytail Olive Top) -->
+              <rect x="164" y="92" width="30" height="58" rx="8" fill="#B5B46A"/>
+              <circle cx="179" cy="70" r="13.5" fill="#F6D1B6"/>
+              <path d="M165 69 C165 53, 193 53, 193 69 Z" fill="#E2BA63"/>
+              <circle cx="161" cy="68" r="7" fill="#D9AF56"/>
+
+              <!-- Barista 1 (Black Cap) -->
+              <rect x="256" y="84" width="30" height="52" rx="8" fill="#3D5944"/>
+              <circle cx="271" cy="64" r="13" fill="#EFC5A6"/>
+              <path d="M258 60 C258 49, 284 49, 284 60 L290 62 L258 62 Z" fill="#242322"/>
+
+              <!-- Barista 2 (Smiling Female Barista) -->
+              <rect x="292" y="92" width="32" height="56" rx="8" fill="#4E7358"/>
+              <circle cx="308" cy="71" r="13.5" fill="#F5CEB2"/>
+              <path d="M294 70 C294 54, 322 54, 322 74 L327 84 L292 78 Z" fill="#8B4E32"/>
+
+              <!-- Wooden Counter Foreground -->
+              <rect x="0" y="126" width="360" height="62" fill="#A67449"/>
+              <rect x="0" y="122" width="360" height="8" fill="#C89666"/>
+            </svg>
+            <div class="topic-banner-overlay">
+              <div class="topic-banner-bottom">
+                <div>
+                  <div class="topic-banner-title">Coffee shop</div>
+                  <div class="topic-banner-sub">14 lessons</div>
+                </div>
+                <span class="topic-banner-badge">A2</span>
+              </div>
+            </div>
+          </div>
+          <div class="topic-card-desc">Ordering drinks and small talk at the counter</div>
+        </div>
+
+        <!-- Topic Card 3: Dining & Restaurants (Visible peeking card at bottom) -->
+        <div class="topic-feature-card" onclick="selectTopicFromBrowse('Dining & Restaurants', 'A2')">
+          <div class="topic-banner-art" style="height: 150px;">
+            <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice">
+              <!-- 3-Panel Restaurant Banner -->
+              <rect x="0" y="0" width="119" height="150" fill="#8EB878"/>
+              <circle cx="34" cy="70" r="14" fill="#F3CCB0"/>
+              <path d="M20 70 C20 52, 48 52, 48 76 L45 96 L22 94 Z" fill="#7D482B"/>
+              <rect x="18" y="92" width="32" height="58" rx="8" fill="#B86B4B"/>
+              <circle cx="82" cy="66" r="14" fill="#EFC3A2"/>
+              <path d="M68 64 C68 48, 96 48, 96 64 Z" fill="#3B291E"/>
+              <rect x="66" y="88" width="32" height="62" rx="8" fill="#4F79A3"/>
+
+              <rect x="119" y="0" width="2" height="150" fill="#FFFFFF"/>
+
+              <rect x="121" y="0" width="118" height="150" fill="#C98A4B"/>
+              <circle cx="152" cy="24" r="10" fill="#FFE7A3" opacity="0.85"/>
+              <circle cx="208" cy="24" r="10" fill="#FFE7A3" opacity="0.85"/>
+              <circle cx="180" cy="66" r="15" fill="#F2C8A8"/>
+              <path d="M165 64 C165 46, 195 46, 195 64 Z" fill="#221F1D"/>
+              <rect x="160" y="88" width="40" height="62" rx="8" fill="#2D2F36"/>
+              <rect x="172" y="88" width="16" height="45" fill="#F4F2EE"/>
+
+              <rect x="239" y="0" width="2" height="150" fill="#FFFFFF"/>
+
+              <rect x="241" y="0" width="119" height="150" fill="#7FA4C4"/>
+              <circle cx="272" cy="76" r="13" fill="#EFC4A4"/>
+              <path d="M259 74 C259 58, 285 58, 285 74 Z" fill="#633D26"/>
+              <rect x="256" y="96" width="32" height="54" rx="8" fill="#D4885A"/>
+              <circle cx="322" cy="68" r="14" fill="#F5CFB4"/>
+              <path d="M308 68 C308 50, 336 50, 336 74 L334 92 L309 90 Z" fill="#C99649"/>
+              <rect x="306" y="90" width="32" height="60" rx="8" fill="#E5DEC9"/>
+            </svg>
+            <div class="topic-banner-overlay">
+              <div class="topic-banner-bottom">
+                <div>
+                  <div class="topic-banner-title">Dining &amp; Restaurants</div>
+                  <div class="topic-banner-sub">11 lessons</div>
+                </div>
+                <span class="topic-banner-badge">A2</span>
+              </div>
+            </div>
+          </div>
+          <div class="topic-card-desc">Booking a table, ordering meals, and asking for the bill</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         BOTTOM NAVIGATION BAR (SHADOWING ACTIVE)
+         ========================================================== -->
+    <nav class="bottom-nav">
+      <button class="nav-item active">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+          <path d="M10 11h4v4h-4z"/>
+        </svg>
+        <span>Shadowing</span>
+      </button>
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 14v-2a8 8 0 0 1 16 0v2"/>
+          <rect x="3" y="13" width="4" height="6" rx="2"/>
+          <rect x="17" y="13" width="4" height="6" rx="2"/>
+        </svg>
+        <span>Dictation</span>
+      </button>
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M5 11a7 7 0 0 0 14 0"/>
+          <line x1="12" y1="18" x2="12" y2="21"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+        </svg>
+        <span>Say It</span>
+      </button>
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 18L11.5 5L17 18"/>
+          <line x1="8" y1="14" x2="15" y2="14"/>
+          <polyline points="15 17 17.5 19.5 22 14.5" stroke-width="2.1"/>
+        </svg>
+        <span>Grammar</span>
+      </button>
+      <button class="nav-item">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="3" width="14" height="18" rx="2"/>
+          <path d="M9 3v6l3-2 3 2V3"/>
+          <line x1="8" y1="15" x2="16" y2="15"/>
+        </svg>
+        <span>Vocabulary</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/data/shadowing-lessons.js"></script>
+  <script src="../js/pages/shadowing.js"></script>
+</body>
+</html>
